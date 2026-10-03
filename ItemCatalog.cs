@@ -28,6 +28,18 @@ public static class ItemCatalog
     private static readonly Rarity[] ItemRarities =
         { Rarity.Common, Rarity.Uncommon, Rarity.Rare, Rarity.Mythical };
 
+    /// Names the world shipped that the game's current text no longer produces. Both
+    /// Lovebirds were suffixed while they collided; the souvenir has since become
+    /// "Lovebirds Pendant", which would otherwise leave the animal as plain
+    /// "Lovebirds" — a name no seed knows, so it would be ungated and its item would
+    /// resolve to nothing.
+    private static readonly Dictionary<string, string> PinnedNames =
+        new Dictionary<string, string>
+        {
+            { "5da6a3d274042394aa303e233e0bf998", "Lovebirds (Animal)" },
+            { "f02e655187f499e4d99b5994377b8744", "Lovebirds (Souvenir)" },
+        };
+
     private static readonly Dictionary<string, string> NameById =
         new Dictionary<string, string>();
 
@@ -211,8 +223,7 @@ public static class ItemCatalog
             }
         }
 
-        // Only genuine collisions get a category suffix — currently just Lovebirds,
-        // which exists as both an animal and a souvenir.
+        // Only genuine collisions get a category suffix.
         var nameCounts = candidates
             .GroupBy(c => Localizer.Translate(c.data.Name))
             .ToDictionary(g => g.Key, g => g.Count());
@@ -220,7 +231,9 @@ public static class ItemCatalog
         foreach (var (label, data) in candidates)
         {
             var display = Localizer.Translate(data.Name);
-            var itemName = nameCounts[display] > 1 ? $"{display} ({label})" : display;
+            var itemName = PinnedNames.TryGetValue(data.id, out var pinned)
+                ? pinned
+                : nameCounts[display] > 1 ? $"{display} ({label})" : display;
 
             if (!ByItemName.ContainsKey(itemName))
             {
