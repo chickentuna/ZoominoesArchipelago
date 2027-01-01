@@ -5,8 +5,7 @@ to an [Archipelago](https://archipelago.gg) multiworld.
 
 Almost every animal, snack and souvenir starts locked and arrives as an Archipelago
 item. Gift Shop slots hold items for the multiworld, and finishing a day sends a
-check. Runs are played on a dedicated **AP** profile, so an existing save is never
-read or written.
+check. Runs are played on a dedicated **AP** profile, separate from your existing saves.
 
 ## Install
 
@@ -43,8 +42,7 @@ The panel opens by itself on launch until you connect.
 Only normal runs take part. Daily challenges, seeded runs and challenge runs are
 left alone entirely.
 
-Items apply from your **next** run — the game fixes its content pool when a run
-starts.
+Items apply from your **next** run.
 
 ## Building
 
